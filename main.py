@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
     QProgressBar, QAbstractItemView
 )
 
-APP_DIR = Path(os.getenv("APPDATA", str(Path.home()))) / "Fish Macro"
+APP_DIR = Path(os.getenv("APPDATA", str(Path.home()))) / "Fisch External"
 APP_DIR.mkdir(parents=True, exist_ok=True)
 SETTINGS_FILE = APP_DIR / "settings.json"
 RODS_FILE = APP_DIR / "rods.json"
@@ -317,7 +317,7 @@ class MainWindow(QMainWindow):
     hotkey_signal = Signal()
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Fish Macro")
+        self.setWindowTitle("Fisch External")
         self.resize(1180, 760)
         self.setMinimumSize(940, 620)
         self.settings = read_json(SETTINGS_FILE, DEFAULT_SETTINGS.copy())
@@ -347,7 +347,7 @@ class MainWindow(QMainWindow):
         root_lay = QVBoxLayout(root)
         root_lay.setContentsMargins(22,18,22,18)
         header = QHBoxLayout()
-        title = QLabel("Fish Macro")
+        title = QLabel("Fisch External")
         title.setObjectName("appTitle")
         subtitle = QLabel("Windows desktop automation")
         subtitle.setObjectName("muted")
@@ -927,7 +927,7 @@ class MainWindow(QMainWindow):
 
 def main():
     app = QApplication(sys.argv)
-    app.setApplicationName("Fish Macro")
+    app.setApplicationName("Fisch External")
     window = MainWindow()
     window.show()
     sys.exit(app.exec())
