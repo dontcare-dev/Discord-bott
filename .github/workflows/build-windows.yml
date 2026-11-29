@@ -1,4 +1,4 @@
-name: Build Fish Macro
+name: Build Fisch External
 on:
   workflow_dispatch:
   push:
@@ -23,7 +23,7 @@ jobs:
       - name: Build optimized executable
         run: >
           pyinstaller --noconfirm --clean --onefile --windowed
-          --name "Fish Macro"
+          --name "Fisch External"
           --exclude-module tkinter
           --exclude-module unittest
           --exclude-module test
@@ -50,10 +50,10 @@ jobs:
       - name: Report executable size
         shell: pwsh
         run: |
-          $file = Get-Item "dist/Fish Macro.exe"
+          $file = Get-Item "dist/Fisch External.exe"
           Write-Host "Executable size: $([math]::Round($file.Length / 1MB, 2)) MB"
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: Fish-Macro-Windows
-          path: "dist/Fish Macro.exe"
+          name: Fisch-External-Windows
+          path: "dist/Fisch External.exe"
